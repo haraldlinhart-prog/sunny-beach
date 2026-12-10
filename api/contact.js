@@ -181,31 +181,6 @@ module.exports = async function handler(req, res) {
       return res.status(500).json({ error: 'Could not send message. Please email info@sunny-beach.xyz' });
     }
 
-    // Auto-reply to visitor
-    fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from:    'Sunny Beach <noreply@pan21.com>',
-        to:      [email],
-        subject: '☀️ Thank you – Sunny Beach Pattaya',
-        html:    `<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"></head>
-<body style="font-family:Arial,sans-serif;font-size:14px;color:#1a2a20;max-width:600px;margin:0 auto">
-<h2 style="color:#0B4F6C;border-bottom:3px solid #00BFA6;padding-bottom:.5rem">☀️ Thank you for your message!</h2>
-<p>Dear ${name||'Guest'},</p>
-<p>We have received your message and will get back to you as soon as possible.</p>
-<p>See you at <strong>Sunny Beach, Dongtan Beach, Jomtien, Pattaya!</strong> 🌊</p>
-<p style="margin-top:1.5rem">Warm regards,<br><strong>Tum & Team — Sunny Beach Pattaya</strong><br>
-<a href="https://www.sunny-beach.xyz/">sunny-beach.xyz</a></p>
-<hr style="border:none;border-top:1px solid #e0f7f4;margin:1.5rem 0">
-<p style="color:#666;font-size:.85em">
-  🇩🇪 Vielen Dank für Ihre Nachricht! Wir melden uns so bald wie möglich.<br>
-  🇹🇭 ขอบคุณสำหรับข้อความของคุณ เราจะติดต่อกลับโดยเร็วที่สุด
-</p>
-</body></html>`,
-      }),
-    }).catch(e => console.log('Auto-reply failed:', e.message));
 
     return res.status(200).json({ ok: true, message: 'Message sent successfully.' });
 
